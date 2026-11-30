@@ -29,7 +29,7 @@ Optimize for real engineering outcomes, not the appearance of productivity.
 
 ---
 
-## 2. Independence (clean room)
+## 2. Independence
 
 - This is a new, independent project. Do not search for, access, inspect or reuse any
   previous Finance Tracker implementation, spec, screenshot or decision.
@@ -37,7 +37,8 @@ Optimize for real engineering outcomes, not the appearance of productivity.
 - Existing finance apps may be researched as **product references only** (section 5):
   - Use public websites, documentation, feature pages, changelogs, public demos and user
     discussions.
-  - **Never read, clone or search their source code**, even when it's open source.
+  - **Reading public source code is allowed, but never copy it.** Don't clone or run it. Record the
+    project's licence, and describe behaviour in your own words.
   - Never copy their interfaces, layouts, assets, branding or information architecture.
 - The final product must have its own coherent identity.
 
