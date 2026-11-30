@@ -148,3 +148,96 @@ The decision summary matches, including the agent's readings in Q1 and Q14 and o
 ### Checkpoint: synthesis confirmed by the owner
 
 The owner approved the synthesis and, for this PR, asked the agent to merge it once everything checks out.
+
+## 2026-11-30: Phase 4, discovery round 2
+
+The ten points in section 6 of `docs/research/synthesis.md`, one question at a time.
+
+### R1. Is money the bank invests still free? (Q7, Q8)
+
+- **Fact checked:** at Itaú, Banco do Brasil and Banrisul, Pluggy's `balance` already includes automatically invested money, which is not listed as an investment. Pots at banks like Nubank and PicPay arrive as CDBs.
+- **Suggested:** what matters is who decided. The alternatives were setting aside everything invested and keeping everything free.
+- **Chosen:** as suggested, with four rules: an automatic investment is part of its spending account, never a separate holding; its yield is income when credited and is not estimated; a pot is an investment by default (lots if a CDB/RDB with a known CDI rate, otherwise a manual asset) and can be marked as spending money; the same money reported twice goes to the review and is never corrected automatically.
+
+### R2. What does Free Money show while imported purchases wait for review? (Q10)
+
+- **Suggested:** keep Free Money unchanged and show beside it what the review would change. The alternatives were only the number of waiting items and subtracting waiting purchases immediately.
+- **Chosen:** as suggested, with four rules: the range has a fixed meaning; it never enters a total, chart or budget; items of unclear type stay out and are named; the last import date is always visible.
+- **Correction (agent):** "the low end counts possible matches as new" is wrong for incoming money. The low end counts outgoing possible matches as new and incoming ones as duplicates; the high end does the opposite.
+
+### R3. What is a card bill in the app? (glossary, Q3)
+
+- **Suggested:** bills group and check purchases but never decide when they count. The alternatives were no bills and bills deciding when purchases count (rejected in Q3).
+- **Chosen:** as suggested, with five rules: each bill has its own closing and due dates; the bill check shows a difference and never adjusts; moving a purchase between bills changes nothing in Free Money, and bank forecast changes don't go to review; paying a bill is a transfer, an unpaid part stays Owed, interest is spending when charged, and overpaying is a credit; a bill payment is only suggested as a match.
+- **Settles:** partial bill payments, open since round 1.
+
+### R4. What happens to installments when the bank's data disagrees or the plan changes? (Q5)
+
+- **Suggested:** our schedule decides the month and the bank's data is checked against it. The alternatives were the bank deciding and the owner deciding each part.
+- **Chosen:** as suggested, with six rules: part n counts n - 1 months after the purchase; a part not sent by the bank still counts; a confirmed cancellation removes future parts, and parts still sent go to review; parts paid early count when paid, at the amount paid; series are only suggested; a series joined midway starts there, with earlier parts, total and interest unavailable.
+- **Refines Q5:** "bank-reported amounts win" covers amounts, not dates.
+
+### R5. How does the app recognise an item it has already seen? (Q10)
+
+- **Suggested:** the provider's ID first, then a fingerprint that is only ever suggested. The alternatives were trusting IDs and using only a fingerprint.
+- **Chosen:** as suggested, with six rules: same ID and no important change does nothing; only amount, date, direction, status or removal returns an accepted item to review; a new ID with a known fingerprint is a possible match with the old decision preselected; identical items in one import are separate; a removed item waits a few days, still counted, before the owner is asked; source records keep every version.
+- **Accepted cost:** some true duplicates and some false suggestions reach the owner.
+
+### R6. What is a budget, and does it affect Free Money?
+
+- **Suggested:** optional monthly tracking limits that never change Free Money. The alternatives were envelopes and limits that reserve money.
+- **Chosen:** as suggested, with six rules: no rollover, last month's limits copied, and changes apply to that month onwards; limits are per spending category and groups show their sum; an expected bill uses part of its limit; an overspent category doesn't reduce others; exactly on the limit isn't over, and refunds can make a category negative; wording is factual and "free" belongs to Free Money.
+- **Settles:** envelope vs. tracking, deferred in round 1.
+
+### R7. How does the app explain Free Money when it is negative or differs from the bank? (Q3, Q6)
+
+- **Suggested:** explain both surprises before they are asked. The alternatives were only letting the number open and counting bills when due (rejected in Q3).
+- **Chosen:** as suggested, with six rules: opening Free Money gives a bank-to-free and a month-to-free explanation with the same total, bank first; the sum is complete before opening further; a negative says whether income will cover it; the first visit of a month says what changed; Free Money is unavailable in the first month until opening balances, open card bills and recurring bills are known; a person new to the app can explain the difference from the bank within 60 seconds.
+- **Settles:** first-month opening balances, open since round 1.
+
+### R8. Does v1 import bank files?
+
+- **Suggested:** one OFX account-statement importer, only if the owner's bank exports it. The alternatives were no file import, and OFX plus CSV and card files.
+- **Chosen (differs from the suggestion):** OFX plus CSV and card files. The owner did not yet answer on the rules, the cut order or whether the bank exports OFX.
+
+### R8b. How does the app understand a CSV file?
+
+- **Suggested:** the owner maps the columns once and the app remembers. The alternatives were a profile per bank and both.
+- **Chosen:** as suggested, with eight rules. For every file: same review as Pluggy, with the bank's ID where there is one plus the fingerprint; read locally, never uploaded; an unsafe file is refused whole and doubtful signs go to review; the statement's closing balance is compared without adjustment; test files are invented. For CSV and cards: a preview with totals before saving a mapping; card files need a card and a bill; repeats rely on the fingerprint, and identical rows in one file stay separate.
+- **Cut order, first to go:** online demo, CSV and card files, OFX, backup passphrases, English option, CDI comparison, manual assets.
+- **Open:** whether the owner's bank exports OFX or CSV. It decides which is built first.
+
+### R9. How is Set Aside shown, and what about money used directly in a reserve account? (Q4, Q7)
+
+- **Suggested:** keep the formula and show three named lines. The alternatives were one number and dropping the reservation.
+- **Chosen:** as suggested, with five rules: moved, still planned and came back are always shown, and a negative is put in words; a redemption says that principal came back; a last-day notice about the unused reservation; spending from a reserve account is money coming back plus spending; income into a reserve account is income plus a move, except yield, which raises net worth only and never uses the reservation.
+- **Settles:** reserve account use, open since round 1. The worked examples were recalculated and match.
+
+### R10a. How does the app handle large annual bills? (Q6)
+
+- **Suggested:** a view of the next 12 months of known bills and installments, without reserving. The alternatives were accepting the jump and saving a monthly part for each bill (the savings goals non-goal).
+- **Chosen:** as suggested, with four rules: only confirmed items and real installments; always worded as known, never as a balance forecast; recurring items can be yearly, estimated until the real bill arrives; it never changes Free Money, budgets or Forecast.
+- **Approved beyond section 3:** the view.
+- **Cut order, first to go:** online demo, CSV and card files, OFX, coming months view, backup passphrases, English option, CDI comparison, manual assets.
+
+### R10b. Which net value is shown when the bank reports one too? (Q8)
+
+- **Suggested:** ours is the value and the bank's is a check. The alternatives were the bank's value when it exists and both equally.
+- **Chosen:** as suggested, with five rules: reported values are dated, labelled and never replace ours; a difference is shown, never adjusted, and corrected in the lot; if ours is unavailable the bank's is shown with its own label; after a redemption the bank's amounts win and the difference is kept; a holding reported but already redeemed goes to review and never counts twice.
+- **For phase 5:** current IR and IOF from official sources, with validity dates on each rule.
+
+### R11. How is net worth calculated? (added while writing R10b)
+
+- **Suggested:** gross values, with the after-tax difference shown. The alternatives were gross only and net of estimated tax.
+- **Chosen:** as suggested, with five rules: accounts, pots and holdings minus card debt, Committed and Overdue bills (not the same list as Owed); the tax line covers only fixed-income lots and names what it leaves out; a missing price or rate makes it incomplete; past net worth uses the values of that date, and a late rate fills only incomplete days; it is never used as free money and opens like any main number.
+
+### Consistency check at the end of round 2 (agent)
+
+- **Recalculated:** the examples in R1, R2, R4, R6, R9, R10a and R11. They match, and so do the two reserve account cases in R9.
+- **Glossary error (agent):** the script adding Net Worth never saved, so the term was reported as added and fixed while missing. Found by reading the full diff before the commit, then added with wording that cannot count a pot twice.
+- **Scope warning:** v1 now has nine things beyond section 3: opening numbers, English option, online demo, manual assets, CDI comparison, backup passphrases, OFX, CSV and card files, and the coming months view. Eight are in the cut order; opening numbers is never cut.
+
+### Checkpoint: round 2 confirmed by the owner
+
+- The decision summary matches. The owner asked the agent to commit, open the PR and merge it.
+- **Build order accepted:** section 3 and opening numbers first, then the rest in reverse cut order, so any stopping point is complete.
