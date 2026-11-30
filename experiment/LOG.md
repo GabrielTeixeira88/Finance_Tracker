@@ -132,3 +132,19 @@ This repo is public: no amounts, institution names or personal details.
 ### Checkpoint: round 1 confirmed by the owner
 
 The decision summary matches, including the agent's readings in Q1 and Q14 and one backup per dataset (Q13).
+
+## 2026-11-30: Phase 3, competitive research
+
+- **Scope (owner):** Securo becomes a primary report, and the agents may add other good examples they find.
+- **Problem:** the research began while PR #2 was still open, so its branch was stacked on the discovery branch until the merge.
+- **Rule conflict:** the `research` skill recommends reading source code; section 2 forbade it. The agents started under the brief's rule.
+- **Rule change (owner, after the agents started):** reading products' public source code is allowed. Copying code, interfaces or assets is still not, and previous implementations of this project stay off limits.
+- **Brief updated:** the owner approved the new wording of the source code rule in section 2 and the shorter heading "Independence".
+- **Reading source code:** allowed by the owner, but one agent's attempt to open a Securo repository folder was denied by the permission settings. It did not retry. No product code was read, so the research rests on docs and public discussions.
+- **Agents' overreach:** both exceeded their page budgets (about 85-90 and 72 requests, against 60 and 50), and some reports are longer than asked. Agent A covered six extra products instead of 2-4.
+- **Review of the agents' work:** the most important claims and quotes were checked against the raw pages. They held, except for six passages that were corrected: overstated cases, a missing "in rare cases", and a Swedish bank issue presented without saying so.
+- **Result:** `docs/research/synthesis.md`, with ten points for round 2. The main ones: auto-invested cash, purchases waiting for review, and the missing fatura term.
+
+### Checkpoint: synthesis confirmed by the owner
+
+The owner approved the synthesis and, for this PR, asked the agent to merge it once everything checks out.
