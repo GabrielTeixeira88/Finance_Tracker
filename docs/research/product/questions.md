@@ -29,13 +29,15 @@ Yes, several, with different bases:
 | Product | Basis | Card bills | Installments | Expected income |
 |---|---|---|---|---|
 | Monetr | Balance minus allocations | Not mentioned | Not mentioned | Not mentioned |
-| Sure "Really free" (preview) | Cash minus goals, floor zero | Not mentioned | Not mentioned | Not mentioned |
-| Securo "Available" | Account balances | Unknown | Unknown | Not stated; separate projections |
+| Sure "Really free" (preview) | Cash minus goals, floor zero | **Not subtracted** (code) | Not subtracted (code) | Not in the figure (code) |
+| Securo "Available" | Checking, savings and wallet balances | **Not subtracted** (code) | Not subtracted (code) | Not in the figure; separate projections |
 | iDinheiro | Balance and informed future payments | Open bill counts when connected | Unknown | Future gains are entered; exact effect unknown |
 | Simplifi | This month's income minus plan | Payments excluded; purchases count as spending | Not mentioned | Counts recurring income |
 | PocketGuard | Income minus expenses minus goals | Not explained | Not mentioned | Recurring income |
 | Simple (closed) | Minus bills and goals | Unknown | Unknown | Unknown |
 | Monarch flex | A plan, not cash | Not applicable | Not mentioned | Not applicable |
+
+"(code)" was added on 2026-11-30 from source code (read, not run), both AGPL-3.0: [Securo dashboard_service.py](https://github.com/securo-finance/securo/blob/main/backend/app/services/dashboard_service.py), where cash means checking, savings and wallet, and [Sure budget.rb](https://github.com/we-promise/sure/blob/main/app/models/budget.rb). We infer that Securo's screen shows its cash figure as "Available".
 
 **What goes wrong:** counting savings as spendable [securo 19]; card charges and payments looking like double counting (Simplifi, snippets); a number that disagrees with the bank balance (PocketGuard and Simplifi documents say it isn't the balance); future items reducing the figure too soon [securo 6].
 

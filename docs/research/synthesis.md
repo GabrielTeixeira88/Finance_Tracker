@@ -2,7 +2,7 @@
 
 2026-11-30. Combines two independent reports: `product/` (Agent A) and `ux/` (Agent B). Nothing here is a requirement until the owner approves it in round 2.
 
-**Evidence limits.** No product was used or tested. Both agents read pages through a summarising tool; the main agent then checked the most important claims and quotes against the raw pages and issues, and corrected six passages. Other quotes are unchecked. Firefly III's documentation and Monarch's and Organizze's help centres refused access, and Mobills rests partly on snippets. GitHub issues show that a problem happens, not how often. No product source code was read.
+**Evidence limits.** No product was used or tested. Both agents read pages through a summarising tool; the main agent then checked the most important claims and quotes against the raw pages and issues, and corrected six passages. Other quotes are unchecked. Firefly III's documentation and Monarch's and Organizze's help centres refused access, and Mobills rests partly on snippets. GitHub issues show that a problem happens, not how often. No product source code was read for the phase 3 reports; in phase 5, one Securo file and one Sure file settled how their free numbers treat card debt (see `product/questions.md`).
 
 ## 1. What matters most
 

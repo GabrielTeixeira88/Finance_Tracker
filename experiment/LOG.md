@@ -241,3 +241,44 @@ The ten points in section 6 of `docs/research/synthesis.md`, one question at a t
 
 - The decision summary matches. The owner asked the agent to commit, open the PR and merge it.
 - **Build order accepted:** section 3 and opening numbers first, then the rest in reverse cut order, so any stopping point is complete.
+
+## 2026-11-30: Phase 5, technical research
+
+- **Method:** done by the main agent from official sources, with one web-fetch helper for Planalto, because it was mostly fact checking.
+- **Output:** `docs/research/technical.md` and eleven **proposed** ADRs. None is accepted until the owner decides.
+- **Errors caught before the checkpoint (agent):** redemption rounding was first cited from B3's chapter on price-indexed assets instead of CDI; a search summary suggested a 2026 decree had changed IOF, and reading it showed a budget decree.
+- **Rejected for an unusual reason:** jqwik, because from 1.10 it has an Anti-AI Usage Clause.
+- **Refines R5:** `providerId` is recognised before Pluggy's `id`.
+
+### Checkpoint: stack decision
+
+- **Chosen:** all eleven ADRs accepted as proposed. SQLite confirmed, giving up PostgreSQL and JPA practice.
+- **Adjusted (agent):** the owner knows a little React, so ADR 0005 now keeps the frontend plain, and further frontend libraries need approval.
+
+### Stack decision reopened by the owner
+
+- **Owner's criteria:** compare Rust/Tauri, Node/Electron, Java/Spring Boot and Python/FastAPI; separate architecture from career value; don't favour Java because the owner wants to learn it.
+- **Correction (agent):** the first ADR 0001 used career value as an argument for Java. On architecture alone the agent now recommends TypeScript with Electron.
+- **Evidence:** one CDI calculation in four languages, identical to 16 places, so exactness and speed don't decide.
+- **Status:** SQLite stays accepted. The other ADRs are proposed again until the stack is chosen.
+- **Source code:** readable now. Neither Securo's nor Sure's free number subtracts card debt, which supports Free Money as a real difference.
+- **Clarified by the owner:** it is a desktop app with its own window. No browser tab and no Docker. ADR 0008 had assumed a browser tab, and Q14's "browser or window" allowed the misunderstanding.
+- **Effect:** Java with Spring would need a separate shell and a second program. The one-command Docker demo (Q15, Q17) has to be replaced.
+- **Wrong in the line above (agent):** Q15 and Q17 say "one command" and never mention Docker. Docker was the agent's own proposal in ADR 0008.
+
+### Stack decided by the owner
+
+- **Considered along the way:** real data in both browser and app, a self-hosted server, a local server only, JavaFX, and Next.js with Supabase.
+- **Chosen:** Electron, TypeScript, React and SQLite. A desktop app with a looks-only online demo on ready-made data. ADR 0001 is accepted; 0002, 0004 to 0006 and 0008 to 0011 were rewritten and 0007 kept.
+- **Differs from the agent:** the agent had suggested a demo running the real engine. The owner wants it just for looks, so it stays first in the cut order.
+- **Q17 reworded:** "the tour works from one command on a clean machine" becomes "the tour works on a clean machine after running the Windows installer, with fictional data and no setup".
+- **Q14 and Q15:** real use is the app's own window. The browser is only for the online demo.
+- **Accepted cost:** the project won't show Java, Spring, PostgreSQL or Docker.
+- **Self-hosting:** out of scope, kept possible by the separate engine. Approval needed to add it.
+- **False choice (agent):** it claimed that using real data in both browser and app meant Spring Boot. Reading Actual and Wealthfolio showed one engine serving both.
+- **Overstated (agent):** it called TypeScript's money safety clearly weaker than Java's. Tested, a `Money` class catches the same mistakes at compile time; the remaining gap is `any` and the lack of built-in decimals. Its first idea, a labelled `bigint`, let two amounts be multiplied and was dropped.
+- **Changed by a test:** `node:sqlite` works inside Electron, so no compiled database library is needed.
+
+### Checkpoint: phase 5 confirmed by the owner
+
+- All eleven ADRs accepted. The owner asked the agent to commit, open the PR and merge it.
