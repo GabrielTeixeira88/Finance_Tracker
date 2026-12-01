@@ -330,3 +330,15 @@ The ten points in section 6 of `docs/research/synthesis.md`, one question at a t
 - **Accepted together:** P1, P4, P5, P7, P8, P10, P11, P13, P14, P16, P17 and P18, and the spec as a whole.
 - **Least certain (agent):** the 3 days, 7 days and 20% are judgment values; bank rounding is unknown (P1); P11 needs the sandbox; Tesouro Direto settles a day after the application date.
 - The owner asked the agent to commit, open the PR and merge it. Publishing a GitHub issue was not answered, so nothing was published.
+
+### P19. Can the owner see years of progress? (raised by the owner after approving the spec)
+
+- **Gap:** all data was kept, but no screen showed it over time.
+- **Suggested:** one History view. The alternatives were leaving it out of v1 and adding automatic ETF prices.
+- **Chosen:** as suggested, with four rules: gaps are shown as gaps; the amount invested has its own line; a bank-reported price counts only if accepted in review and is marked; nothing is deleted because of its age.
+- **Approved beyond section 3:** the view.
+- **Cut order, first to go:** online demo, CSV and card files, OFX, Coming Months, History, backup passphrases, English option, CDI Comparison, Manual Assets.
+- **Refines:** the glossary's Manual Asset, whose price could only be typed.
+- **Confirmed by the owner:** Net Worth on a past day uses the last price known that day, as R11 says, while the asset's own view shows only its points.
+- **GitHub issue:** the owner approved a short one linking to the spec. It has no `ready-for-agent` label, because nothing may be implemented before phase 10.
+- **A hook refused a command (agent):** it read the commit email in the same script as web requests. Split, nothing was sent.

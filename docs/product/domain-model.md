@@ -40,7 +40,8 @@ Dataset
 8. A Lot's redeemed parts never exceed it, and their costs add up to its cost once fully redeemed.
 9. Money in different currencies is never added.
 10. No calculation reads the clock, a file or the network.
-11. Waiting items, Budgets, Forecast, After Review and Coming Months change none of the numbers in rule 1.
+11. Waiting items, Budgets, Forecast, After Review, Coming Months and the History change none of the numbers in rule 1.
+12. Nothing is deleted because of its age, and disconnecting a source keeps what was accepted.
 
 ## States
 
