@@ -89,7 +89,7 @@ One fixed-income purchase, with its own date, rate and taxes. Two purchases of t
 _Avoid_: Position, application, deposit
 
 **Manual Asset**:
-A holding whose price the owner enters, with a date, because the app does not calculate it. Its taxes are unavailable, and without a price so is its value.
+A holding whose price the owner enters or accepts in review, with a date, because the app does not calculate it. Its taxes are unavailable, and without a price so is its value.
 _Avoid_: Other investment, custom asset
 
 **Gross Value**:
@@ -175,3 +175,7 @@ _Avoid_: Profit, income
 **CDI Comparison**:
 What the same amounts on the same dates would have gained at 100% of the CDI, set against the gross gain.
 _Avoid_: Benchmark, target
+
+**History**:
+Net Worth and each holding's value over time, with the amount invested kept apart. Days without a known value stay empty.
+_Avoid_: Evolution, performance, projection

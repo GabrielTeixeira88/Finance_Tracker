@@ -1,6 +1,6 @@
 # Spec: Finance Tracker v1
 
-Status: **approved by the owner on 2026-11-30.** Terms are defined in `CONTEXT.md`, technical choices in `docs/adr/`, and expected results in `edge-cases.md`. Decisions come from `experiment/LOG.md` (Q and R numbers). **[P1]** to **[P18]** mark values and rules settled in this phase; section 7 explains each one.
+Status: **approved by the owner on 2026-11-30.** Terms are defined in `CONTEXT.md`, technical choices in `docs/adr/`, and expected results in `edge-cases.md`. Decisions come from `experiment/LOG.md` (Q and R numbers). **[P1]** to **[P19]** mark values and rules settled in this phase; section 7 explains each one.
 
 ## 1. Problem
 
@@ -91,18 +91,19 @@ A local Windows app that shows one defined number, **Free Money**, and lets it b
 43. I see the Reported Value beside ours, so that I notice a difference.
 44. I record buys and sells of Manual Assets and their dated prices, so that everything I own is counted.
 45. I see Realized and Unrealized Gain and the CDI Comparison, so that I know how investments are doing.
+46. I see Net Worth and each investment in the History, so that I can follow years of progress. **[P19]**
 
-**Accept when:** every fixed-income case in `edge-cases.md` gives the exact centavo; tax rules carry validity dates; performance is unavailable when data is missing; periods under a year are never annualized.
+**Accept when:** every fixed-income case in `edge-cases.md` gives the exact centavo; tax rules carry validity dates; performance is unavailable when data is missing; periods under a year are never annualized; in the History, value and amount invested are separate lines, and a Manual Asset shows only its dated prices with no line between them; nothing is ever deleted because of its age.
 
 ### Data, privacy and the demo
 
-46. I switch between real, demo and sandbox Datasets, so that they never mix.
-47. The app makes checked Backups daily when used and before upgrades, optionally with a passphrase, so that I can recover. **[P16]**
-48. I restore a Backup and Export everything, so that my data is mine.
-49. I use the app offline with the last known rates, so that it doesn't depend on a connection.
-50. I use it in pt-BR or English, so that I and a reviewer can both read it.
-51. As a recruiter, I install the app and take a five-stop tour on fictional data, so that I understand it in five minutes.
-52. As a recruiter, I open the online demo with ready-made data, so that I can look without installing.
+47. I switch between real, demo and sandbox Datasets, so that they never mix.
+48. The app makes checked Backups daily when used and before upgrades, optionally with a passphrase, so that I can recover. **[P16]**
+49. I restore a Backup and Export everything, so that my data is mine.
+50. I use the app offline with the last known rates, so that it doesn't depend on a connection.
+51. I use it in pt-BR or English, so that I and a reviewer can both read it.
+52. As a recruiter, I install the app and take a five-stop tour on fictional data, so that I understand it in five minutes.
+53. As a recruiter, I open the online demo with ready-made data, so that I can look without installing.
 
 **Accept when:** no network port is open; the only outside addresses are Pluggy, the Banco Central and the Tesouro; a Backup is restored in an automated test; Backups and Exports contain no credentials; a missing translation fails the build; the tour works on a clean machine after the installer, with no setup.
 
@@ -125,7 +126,7 @@ A few Playwright tests cover the tour, keyboard entry, both languages and access
 
 **Build order:** section 3 of the brief and opening numbers first, then the rest in reverse cut order.
 
-**Cut order, first to go:** online demo, CSV and card files, OFX, Coming Months, backup passphrases, English option, CDI Comparison, Manual Assets.
+**Cut order, first to go:** online demo, CSV and card files, OFX, Coming Months, History, backup passphrases, English option, CDI Comparison, Manual Assets.
 
 **Never cut:** opening a number, Backups, import review.
 
@@ -155,3 +156,4 @@ A few Playwright tests cover the tour, keyboard entry, both languages and access
 | P16 | Keeps the last 30 daily Backups and the last 5 made before upgrades | Enough to recover, limited disk use |
 | P17 | The two places to test from, above | Fewest that cover everything |
 | P18 | More than 5 weekdays in a row without a rate is treated as missing data, not holidays | Otherwise a failed download would look like a long holiday |
+| P19 | The History view, approved after the spec. A price reported by the bank counts for a Manual Asset only if accepted in review, and is marked as the bank's. Net Worth on a past day uses the last price known on that day | Years of data were kept but nothing showed them |

@@ -177,3 +177,17 @@ December: the 300 Reservation expired into Carried Over, internet is Overdue and
 | An older buy added after a sale | Later gains recalculated and the change is shown; Free Money's total is the same |
 | Selling more than held | Refused |
 | Manual Asset without a price | Value unavailable; Net Worth incomplete |
+
+## 11. History [P19]
+
+| Case | Expected |
+|---|---|
+| Lot bought 5 years ago, rates known | A value for every day since |
+| ETF priced on 31/01 and 28/02 only | Two points, no line between |
+| Deposit of 1,000 into a Pot worth 500 | Value 1,500 and invested +1,000 that day; gain unchanged |
+| Net Worth on 15/02 with that ETF | Uses the 31/01 price and shows its date |
+| Asset with no price yet on that day | Net Worth that day is incomplete |
+| Bank reports an ETF price, not reviewed | Not used |
+| The same, accepted | Used, marked as the bank's |
+| Pluggy disconnected | Accepted history unchanged |
+| A day before the opening balances | Unavailable |
