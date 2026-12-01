@@ -15,7 +15,8 @@
 | CDB/RDB at a % of CDI: TDI rounded to 8 places; each daily factor and running product truncated to 16; final factor rounded to 8; unit interest truncated to 8; interest in reais truncated to centavos | [B3 formula book, 2021](https://www.b3.com.br:443/data/files/7D/A3/B2/BB/2054A710D25F12A7AC094EA8/CDBs-DIs-DPGE-LAM-LC-LF-LFS-LFSC-LFSN-IECI-RDB.pdf), sections 6.1 and 6.2.3 | High for the factor. Medium for the last step: 6.2.3 follows the Selic variant and we read it as covering chapter 6. A bank may round differently |
 | Tesouro Selic: quote truncated to 4 places, unit price to 6, amount to 2 | [Tesouro Nacional methodology](https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/26310_1658601/Metodologia%20de%20Calculo%20-%20290424.pdf) | High |
 | Official daily prices as CSV; *PU Venda* is what the investor gets when selling back to the Tesouro. ODbL licence (attribution needed) | [Tesouro Transparente](https://www.tesourotransparente.gov.br/ckan/dataset/taxas-dos-titulos-ofertados-pelo-tesouro-direto) | High |
-| Custody: 0.20% a year on Tesouro Selic, only above R$ 10,000 per CPF | [B3 fees](https://www.b3.com.br/pt_br/produtos-e-servicos/tarifas/tarifas-de-tesouro-direto/) | High |
+| Custody: 0.20% a year on Tesouro Selic, only above R$ 10,000 per CPF. Accrues daily from D+1; charged on the first business day of January or July, or on a sale, when it is deducted from the amount received; under R$ 10 (with the agent's fee) it carries to the next semester | [B3 fees](https://www.b3.com.br/pt_br/produtos-e-servicos/tarifas/tarifas-de-tesouro-direto/), [B3 FAQ](https://www.b3.com.br/pt_br/produtos-e-servicos/tesouro-direto/tesouro-direto/perguntas-frequentes/) | High |
+| Shares use a weighted average cost; the Receita's example gives R$ 8.25 | [IN SRF 84/2001](https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=14400), [Receita](https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/pagamento/renda-variavel/bolsa-de-valores-1/ganho-liquido), search extracts | Medium; nothing specific to FIIs found |
 | Tesouro Direto sells the oldest titles first, automatically | [B3 FAQ](https://www.b3.com.br/pt_br/produtos-e-servicos/tesouro-direto/tesouro-direto/perguntas-frequentes/) | High |
 | Which deposit a *caixinha* redeems first | No source found | Unknown |
 | How a bank rounds IOF and IR to centavos | No source found | Unknown |
@@ -32,6 +33,12 @@
 | `DELETE /items/{id}` wipes credentials, revokes consent and permanently deletes the item's data at Pluggy | [Data protection](https://docs.pluggy.ai/en/docs/security/data-protection.md) |
 | Open Finance consents have no expiry by default and can be revoked in the bank's app | [Consents](https://docs.pluggy.ai/en/docs/connections/consents.md) |
 | Pluggy's `id` can change; `providerId` is the only stable one, and only on Open Finance connectors | [Statement cycle](https://docs.pluggy.ai/en/docs/products/credit-card-statement-cycle.md) |
+| MeuPluggy is for personal use, up to 5 connections, and doesn't expire with the trial. Its authorization lasts one year; after that, reads come back empty while the item may still say `UPDATED` | [Personal use](https://docs.pluggy.ai/en/docs/guides/meu-pluggy-personal-use.md) |
+| Card purchases are `PENDING` until their bill is due, then `POSTED`. A bank may hide an item for 1 to 3 days | [Installments](https://docs.pluggy.ai/en/docs/products/credit-card-installments.md) |
+| Open Finance sends no installment total and no series ID | Same |
+| Transactions cover up to 12 months, with UTC dates; scheduled payments come as `PENDING` with a future date | [Transactions](https://docs.pluggy.ai/en/docs/products/transactions.md) |
+| A bill's finance charges may repeat card transactions and must not create new ones | [Bills](https://docs.pluggy.ai/en/docs/products/credit-card-bills.md) |
+| For fixed income, `issueDate` is the date the position was opened | [Investments](https://docs.pluggy.ai/en/docs/products/investments.md) |
 | Credentials belong on your server; client secrets expire 180 days after they are generated | [Security overview](https://docs.pluggy.ai/en/docs/security/overview.md) |
 
 **Refines R5:** use `providerId` before Pluggy's `id`, then the fingerprint. **Not confirmed:** whether the sandbox works after the trial ends, and how long Pluggy keeps data if an item is never deleted.

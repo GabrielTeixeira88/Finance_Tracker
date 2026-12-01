@@ -282,3 +282,51 @@ The ten points in section 6 of `docs/research/synthesis.md`, one question at a t
 ### Checkpoint: phase 5 confirmed by the owner
 
 - All eleven ADRs accepted. The owner asked the agent to commit, open the PR and merge it.
+
+## 2026-11-30: Phase 6, spec
+
+- **Process:** `to-spec` can only be started by the owner and publishes to GitHub. The agent drafted the spec in `docs/product/` in the skill's shape; publishing waits for approval.
+- **Output:** `spec.md`, `domain-model.md`, `edge-cases.md`, with 18 marked proposals for what earlier phases left open.
+- **Conflict found with an accepted rule:** R5 returns an accepted item to review when its status changes. Pluggy marks every open-bill card purchase `PENDING` and later `POSTED`, so every card purchase would come back. Proposed fix: P9.
+- **Risk found:** an expired MeuPluggy authorization returns empty reads while still looking healthy. Without P7, an import could have suggested removing everything.
+- **Checked:** ten fixed-income results with the real published CDI in two languages, and the Free Money table by simulation. The other rows were worked by hand.
+- **Checked:** JSON amounts become centavos through their text without loss, in 20 million consecutive values and 2 million random ones.
+
+### P9. Does a card purchase return to review when its bill comes due? (R5)
+
+- **Suggested:** ignore only that status change. The alternatives were keeping R5 and waiting for `POSTED`.
+- **Chosen:** as suggested. Amount, date, direction and removal still return an item to review.
+
+### P2. Which Lot leaves a Pot or CDB first? (open since phase 5)
+
+- **Suggested:** the oldest is preselected and the owner confirms. The alternatives were always the oldest without asking, and the owner choosing with no suggestion.
+- **Chosen:** as suggested, with two rules: the withdrawal changes no total until confirmed; a part of a Lot takes the same part of its cost.
+
+### P3. How do other currencies work in v1? (section 3, "BRL first")
+
+- **Suggested:** BRL accounts only, using the bank's BRL amount for foreign purchases. The alternatives were full multi-currency and converting with a looked-up rate.
+- **Chosen:** as suggested, with four rules: without a BRL amount the item waits and is named outside the After Review range; a changed BRL amount returns to review; IOF and fees on separate lines are separate spending; every amount keeps its currency and adding two currencies is an error.
+- **Also accepted:** a balance in another currency can be a Manual Asset with a typed BRL value, outside Free Money.
+
+### P6. When does a transfer between own accounts count?
+
+- **Suggested:** once, on the day it leaves. The alternatives were each side on its own day and the day it arrives.
+- **Chosen:** as suggested, with four rules: pairs are suggested for equal amounts, opposite directions and up to 3 days, and always confirmed; bank dates are kept and a gap is labelled "transfer in transit"; a single side can be marked as a transfer and the other is later recognised; a bank fee is separate spending.
+
+### P12. What did the sold part of a Manual Asset cost?
+
+- **Suggested:** average cost, as the Receita does for shares. The alternatives were oldest first and the owner choosing.
+- **Chosen:** as suggested, with four rules: buying fees raise the cost and selling fees lower the proceeds, and an unknown fee is said to be missing; only the sold part's cost is rounded and the last sale takes what remains; dividends and interest are income, not a lower cost; selling more than held is refused, and a late entry recalculates later gains and says so.
+- **Evidence:** search extracts of IN SRF 84/2001 and the Receita's worked example; the full norm wasn't read and nothing specific to FIIs was found.
+
+### P15. How is Tesouro Selic's custody fee shown?
+
+- **Correction (agent):** the draft treated custody only as a charge. B3 says a sale deducts it from what is received, so Net Value is slightly high above R$ 10,000 unless labelled.
+- **Suggested:** a separate yearly estimate with Net Value labelled "before custody". The alternatives were calculating it daily and ignoring it.
+- **Chosen:** as suggested, with four rules: only above R$ 10,000; all Tesouro Selic in the Dataset, saying holdings elsewhere aren't included; a semester charge is spending, and on a sale it lowers the amount received; the rate and limit carry validity dates.
+
+### Checkpoint: spec approved by the owner
+
+- **Accepted together:** P1, P4, P5, P7, P8, P10, P11, P13, P14, P16, P17 and P18, and the spec as a whole.
+- **Least certain (agent):** the 3 days, 7 days and 20% are judgment values; bank rounding is unknown (P1); P11 needs the sandbox; Tesouro Direto settles a day after the application date.
+- The owner asked the agent to commit, open the PR and merge it. Publishing a GitHub issue was not answered, so nothing was published.
